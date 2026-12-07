@@ -47,15 +47,20 @@ function renderOrderTracking() {
         return;
     }
 
-    area.innerHTML = userOrders.map(({ order: o }) => {
+    area.innerHTML = userOrders.map(({ order: o, originalIdx }) => {
         const currentStepIdx = getOrderStepIndex(o.status);
+        const isPending = o.status === "Đang chờ xác nhận";
         const isCancelled = o.status === ORDER_CANCELLED_STATUS;
         const isDelivered = o.status === "Giao hàng thành công";
         const orderCode = o.orderId || `DH-${String(o.date || "").replace(/\D/g, "").slice(0, 8) || "CU"}`;
         const payLabel = o.paymentMethod === "QR" ? "Chuyển khoản QR" : (o.paymentMethod === "COD" ? "COD" : "Thanh toán trực tuyến");
 
+        const cancelBannerText = o.cancelledBy === "Khách hàng"
+            ? `Bạn đã hủy đơn hàng này${o.cancelReason ? ` (${o.cancelReason})` : ""}.`
+            : "Đơn hàng đã bị hủy. Vui lòng liên hệ Hoàng Long ĐLS nếu bạn cần hỗ trợ thêm.";
+
         const stepperHtml = isCancelled
-            ? `<div class="tracking-status-banner cancelled"><i class="fas fa-circle-xmark"></i> Đơn hàng đã bị hủy. Vui lòng liên hệ Hoàng Long ĐLS nếu bạn cần hỗ trợ thêm.</div>`
+            ? `<div class="tracking-status-banner cancelled"><i class="fas fa-circle-xmark"></i> ${escapeHtml(cancelBannerText)}</div>`
             : `
                 <div class="tracking-stepper">
                     ${ORDER_STATUS_STEPS.map((step, idx) => {
@@ -105,6 +110,17 @@ function renderOrderTracking() {
                </div>`
             : "";
 
+        let customerActionHtml = "";
+        if (isPending) {
+            customerActionHtml = `
+                <button type="button" class="btn-cancel-customer-order" onclick="cancelCustomerOrder(${originalIdx})">
+                    <i class="fas fa-xmark"></i> Hủy đơn hàng
+                </button>
+            `;
+        } else if (!isCancelled && !isDelivered) {
+            customerActionHtml = `<span style="font-size:11px; color:#888;">Cần hỗ trợ? Nhắn Zalo cửa hàng</span>`;
+        }
+
         return `
             <div class="order-card">
                 <div class="order-card-header">
@@ -124,7 +140,10 @@ function renderOrderTracking() {
                 ${timelineHtml}
 
                 <div class="order-card-footer">
-                    <span class="badge-pill badge-gray">${escapeHtml(payLabel)}</span>
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <span class="badge-pill badge-gray">${escapeHtml(payLabel)}</span>
+                        ${customerActionHtml}
+                    </div>
                     <div style="font-weight:bold; color:var(--pink-main); font-size:15px;">
                         Tổng thanh toán: ${escapeHtml(o.total)}
                     </div>
@@ -132,4 +151,48 @@ function renderOrderTracking() {
             </div>
         `;
     }).join('');
+}
+
+function cancelCustomerOrder(orderIdx) {
+    const session = JSON.parse(localStorage.getItem('dls_session'));
+    if (!session) return;
+
+    const order = allOrders[orderIdx];
+    if (!order || order.userEmail !== session.email) {
+        alert("Không tìm thấy đơn hàng hợp lệ!");
+        return;
+    }
+
+    if (order.status !== "Đang chờ xác nhận") {
+        alert("Đơn hàng đã được cửa hàng xử lý nên không thể tự hủy. Vui lòng liên hệ Zalo cửa hàng để được hỗ trợ!");
+        renderOrderTracking();
+        return;
+    }
+
+    const orderCode = order.orderId || "";
+    showCancelOrderReasonDialog(orderCode, (reason) => {
+        const latestOrder = allOrders[orderIdx];
+        if (!latestOrder || latestOrder.status !== "Đang chờ xác nhận") {
+            alert("Đơn hàng vừa được cập nhật trạng thái, không thể tự hủy!");
+            renderOrderTracking();
+            return;
+        }
+
+        restoreStockForOrder(latestOrder);
+        latestOrder.status = ORDER_CANCELLED_STATUS;
+        latestOrder.cancelledBy = "Khách hàng";
+        latestOrder.cancelReason = reason;
+        appendOrderTrackingHistory(
+            latestOrder,
+            ORDER_CANCELLED_STATUS,
+            `Khách hàng đã hủy đơn (${reason}).`
+        );
+
+        db.collection("dls_data").doc("orders").set({ orderList: allOrders })
+            .then(() => {
+                renderOrderTracking();
+                alert("Đã hủy đơn hàng thành công!");
+            })
+            .catch(err => alert("Lỗi khi hủy đơn hàng: " + err.message));
+    });
 }

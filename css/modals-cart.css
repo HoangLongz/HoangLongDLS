@@ -294,3 +294,23 @@
     padding-top: 8px;
     margin-top: 6px;
 }
+
+.btn-cancel-customer-order {
+    background: #fff;
+    color: #e74c3c;
+    border: 1px solid #e74c3c;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: 0.2s;
+}
+
+.btn-cancel-customer-order:hover {
+    background: #e74c3c;
+    color: #fff;
+}

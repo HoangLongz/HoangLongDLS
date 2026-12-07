@@ -384,3 +384,85 @@ function showConfirmDialog(message, onConfirm, onCancel, confirmLabel = "Xác nh
         if (e.target === overlay) handleCancel();
     };
 }
+
+function showCancelOrderReasonDialog(orderCode, onConfirm) {
+    const overlay = createDlsPopupShell(
+        'custom-confirm-overlay',
+        'Xác nhận hủy đơn hàng',
+        `Bạn có chắc chắn muốn hủy đơn ${orderCode} không?`,
+        `<div style="text-align:left; margin-bottom:16px;">
+            <label for="customerCancelReason" style="display:block; font-size:12px; font-weight:bold; color:#555; margin-bottom:6px;">
+                Lý do hủy đơn:
+            </label>
+            <select id="customerCancelReason" style="width:100%; padding:9px 10px; border:1px solid #ddd; border-radius:6px; font-size:13px;">
+                <option value="Muốn thay đổi size / mẫu giày khác">Muốn thay đổi size / mẫu giày khác</option>
+                <option value="Đặt nhầm địa chỉ / số điện thoại">Đặt nhầm địa chỉ / số điện thoại</option>
+                <option value="Thay đổi phương thức thanh toán">Thay đổi phương thức thanh toán</option>
+                <option value="Không còn nhu cầu mua nữa">Không còn nhu cầu mua nữa</option>
+            </select>
+        </div>
+        <div style="display:flex; gap:10px;">
+            <button id="btn-confirm-cancel" style="
+                flex: 1; background: #eee; color: #444; border: none;
+                padding: 10px 16px; border-radius: 25px; font-weight: bold;
+                cursor: pointer; transition: 0.2s;
+            ">Quay lại</button>
+            <button id="btn-confirm-ok" style="
+                flex: 1.2; background: #e74c3c; color: white; border: none;
+                padding: 10px 16px; border-radius: 25px; font-weight: bold;
+                cursor: pointer; transition: 0.2s;
+            ">Xác nhận hủy đơn</button>
+        </div>`
+    );
+
+    const handleCancel = () => overlay.remove();
+    document.getElementById('btn-confirm-cancel').onclick = handleCancel;
+    document.getElementById('btn-confirm-ok').onclick = () => {
+        const reasonEl = document.getElementById('customerCancelReason');
+        const reason = reasonEl ? reasonEl.value : "Khách hàng yêu cầu hủy";
+        overlay.remove();
+        if (typeof onConfirm === "function") onConfirm(reason);
+    };
+    overlay.onclick = (e) => {
+        if (e.target === overlay) handleCancel();
+    };
+}
+
+// --- HÀM DÙNG CHUNG CHO LỊCH SỬ & HOÀN KHO ĐƠN HÀNG ---
+function appendOrderTrackingHistory(order, newStatus, customNote) {
+    const nowStr = new Date().toLocaleString('vi-VN');
+    if (!Array.isArray(order.trackingHistory)) {
+        order.trackingHistory = [
+            { status: "Đang chờ xác nhận", time: order.date || nowStr, note: "Đơn hàng đã được tạo." }
+        ];
+    }
+    const stepObj = ORDER_STATUS_STEPS.find(s => s.key === newStatus);
+    const note = customNote || (stepObj ? stepObj.description : "Cập nhật trạng thái đơn hàng.");
+    order.trackingHistory.push({
+        status: newStatus,
+        time: nowStr,
+        note: note
+    });
+}
+
+function restoreStockForOrder(order) {
+    const items = parseOrderItemsFallback(order);
+    if (items.length === 0) return;
+    let changed = false;
+
+    items.forEach(item => {
+        const prodIdx = allProducts.findIndex(p => p.name === item.name);
+        if (prodIdx !== -1) {
+            const sizes = { ...allProducts[prodIdx].sizes };
+            const sizeKey = String(item.size);
+            sizes[sizeKey] = (parseInt(sizes[sizeKey], 10) || 0) + (parseInt(item.quantity, 10) || 0);
+            allProducts[prodIdx] = { ...allProducts[prodIdx], sizes };
+            changed = true;
+        }
+    });
+
+    if (changed) {
+        db.collection("dls_data").doc("products").set({ productList: allProducts })
+            .catch(err => console.error("Lỗi hoàn kho:", err));
+    }
+}

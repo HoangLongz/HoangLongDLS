@@ -96,6 +96,10 @@ function renderAdminOrders() {
             </select>
         `;
 
+        const cancelReasonNote = (isCancelled && o.cancelledBy === "Khách hàng")
+            ? `<div style="font-size:11px; color:#c0392b; margin-top:3px;"><b>Khách tự hủy:</b> ${escapeHtml(o.cancelReason || "Không ghi lý do")}</div>`
+            : "";
+
         return `
             <tr>
                 <td>
@@ -111,50 +115,13 @@ function renderAdminOrders() {
                 </td>
                 <td style="min-width: 175px;">
                     <span class="badge-pill ${getOrderStatusBadgeClass(o.status)}">${escapeHtml(o.status)}</span>
+                    ${cancelReasonNote}
                     ${actionButtons}
                     ${selectControl}
                 </td>
             </tr>
         `;
     }).join('');
-}
-
-function appendOrderTrackingHistory(order, newStatus, customNote) {
-    const nowStr = new Date().toLocaleString('vi-VN');
-    if (!Array.isArray(order.trackingHistory)) {
-        order.trackingHistory = [
-            { status: "Đang chờ xác nhận", time: order.date || nowStr, note: "Đơn hàng đã được tạo." }
-        ];
-    }
-    const stepObj = ORDER_STATUS_STEPS.find(s => s.key === newStatus);
-    const note = customNote || (stepObj ? stepObj.description : "Cập nhật trạng thái đơn hàng.");
-    order.trackingHistory.push({
-        status: newStatus,
-        time: nowStr,
-        note: note
-    });
-}
-
-function restoreStockForOrder(order) {
-    const items = parseOrderItemsFallback(order);
-    if (items.length === 0) return;
-    let changed = false;
-
-    items.forEach(item => {
-        const prodIdx = allProducts.findIndex(p => p.name === item.name);
-        if (prodIdx !== -1) {
-            const sizes = { ...allProducts[prodIdx].sizes };
-            const sizeKey = String(item.size);
-            sizes[sizeKey] = (parseInt(sizes[sizeKey], 10) || 0) + (parseInt(item.quantity, 10) || 0);
-            allProducts[prodIdx] = { ...allProducts[prodIdx], sizes };
-            changed = true;
-        }
-    });
-
-    if (changed) {
-        db.collection("dls_data").doc("products").set({ productList: allProducts })
-            .catch(err => console.error("Lỗi hoàn kho:", err));
-    }
 }
 
 function confirmOrder(index) {
@@ -190,6 +157,7 @@ function applyOrderStatusUpdate(index, newStatus) {
     const oldStatus = order.status;
     if (newStatus === ORDER_CANCELLED_STATUS && oldStatus !== ORDER_CANCELLED_STATUS) {
         restoreStockForOrder(order);
+        order.cancelledBy = "Admin";
     }
 
     order.status = newStatus;
