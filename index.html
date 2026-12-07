@@ -5,20 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hoàng Long ĐLS - Hệ Thống Giày Bóng Đá</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
-    
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
+    <!-- CSS ĐƯỢC CHIA NHỎ THEO TỪNG MỤC -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/header-nav.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/modals-cart.css">
+    <link rel="stylesheet" href="css/admin.css">
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
-    
 </head>
 
 <body>
 
+    <!-- ================= 1. HEADER & TÌM KIẾM ================= -->
     <div class="header-top">
         <div class="logo" onclick="goHome()"><span>⚽</span> HOÀNG LONG ĐLS</div>
-        
+
         <div class="search-box">
             <input type="text" id="searchInput" onkeyup="filterProducts()" placeholder="Tìm tên giày...">
             <i class="fas fa-search"></i>
@@ -28,16 +33,16 @@
             <div id="authButtons">
                 <span class="btn-auth" onclick="openAuthModal()"><i class="fas fa-user-circle"></i> Đăng nhập</span>
             </div>
-    
+
             <div id="userInfoDisplay" onclick="toggleUserMenu(event)">
                 <i class="fas fa-circle-user" style="font-size: 20px; color: var(--pink-main);"></i>
                 <span id="currentUserName" style="font-weight: bold;">Tên người dùng</span>
                 <i class="fas fa-caret-down"></i>
-        
+
                 <div class="user-dropdown" id="userDropdown">
-                     <div onclick="showAccountMgmt()"><i class="fas fa-user-gear"></i> Quản lý tài khoản</div>
-                     <div onclick="showOrderTracking()"><i class="fas fa-file-invoice-dollar"></i> Đơn hàng của tôi</div>
-                     <hr>
+                    <div onclick="showAccountMgmt()"><i class="fas fa-user-gear"></i> Quản lý tài khoản</div>
+                    <div onclick="showOrderTracking()"><i class="fas fa-file-invoice-dollar"></i> Đơn hàng của tôi</div>
+                    <hr>
                     <div onclick="handleLogout()" style="color: #ed4d8d;"><i class="fas fa-right-from-bracket"></i> Đăng xuất</div>
                 </div>
             </div>
@@ -49,69 +54,18 @@
         </a>
     </div>
 
+    <!-- ================= 2. THANH ĐIỀU HƯỚNG & MEGA MENU ================= -->
     <nav>
         <div class="nav-item" onclick="goHome()">Trang Chủ</div>
         <div class="nav-item" onclick="showAllShoes()">
             Giày Bóng Đá <i class="fas fa-chevron-down" style="font-size: 10px; margin-left: 5px;"></i>
-            <div class="mega-menu" onclick="event.stopPropagation()">
-                <div class="mega-col">
-                    <h4>Nike Mercurial</h4>
-                    <ul>
-                        <li onclick="filterByMenu('Vic 6')">Nike Mercurial Vic 6</li>
-                        <li onclick="filterByMenu('Vapor 13')">Nike Mercurial Vapor 13</li>
-                        <li onclick="filterByMenu('Vapor 14')">Nike Mercurial Vapor 14</li>
-                        <li onclick="filterByMenu('Vapor 15')">Nike Mercurial Vapor 15</li>
-                        <li onclick="filterByMenu('Vapor 16')">Nike Mercurial Vapor 16</li>
-                    </ul>
-                </div>
-                <div class="mega-col">
-                    <h4>Nike Tiempo</h4>
-                    <ul>
-                        <li onclick="filterByMenu('Tiempo 10')">Nike Tiempo 10</li>
-                        <li onclick="filterByMenu('Tiempo 9')">Nike Tiempo 9</li>
-                        <li onclick="filterByMenu('Tiempo 8')">Nike Tiempo 8</li>
-                    </ul>
-                </div>
-                <div class="mega-col">
-                    <h4>Nike PhanTom</h4>
-                    <ul>
-                        <li onclick="filterByMenu('Tiempo 10')">Nike PhanTom GX2</li>
-                        <li onclick="filterByMenu('Tiempo 9')">Nike PhanTom 6</li>
-                    </ul>
-                </div>
-                <div class="mega-col">
-                    <h4>Adidas</h4>
-                    <ul>
-                        <li onclick="filterByMenu('F50')">Adidas F50</li>
-                        <li onclick="filterByMenu('Crazyfast')">Adidas X Crazyfast</li>
-                        <li onclick="filterByMenu('Speedportal')">Adidas Speedportal</li>
-                        <li onclick="filterByMenu('Predator')">Adidas Predator</li>
-                        <li onclick="filterByMenu('X 19.1')">Adidas X 19.1</li>
-                    </ul>
-                </div>
-                <div class="mega-col">
-                    <h4>Mizuno</h4>
-                    <ul>
-                        <li onclick="filterByMenu('Neo')">Mizuno Neo</li>
-                        <li onclick="filterByMenu('Sala')">Mizuno Sala</li>
-                        <li onclick="filterByMenu('Alpha')">Mizuno Alpha</li>
-                    </ul>
-                </div>
-                <div class="mega-col">
-                    <h4>Hãng VN</h4>
-                    <ul>
-                        <li onclick="filterByMenu('Kamito')">KAMITO</li>
-                        <li onclick="filterByMenu('Winbro')">Winbro</li>
-                        <li onclick="filterByMenu('Wika')">Wika</li>
-                        <li onclick="filterByMenu('Đinh Lực')">Đinh Lực Soccer</li>
-                    </ul>
-                </div>
-            </div>
+            <div class="mega-menu" id="megaMenuContainer" onclick="event.stopPropagation()"></div>
         </div>
         <div class="nav-item" onclick="showSizeGuide()">Hướng dẫn chọn size</div>
         <div class="nav-item" onclick="showInfo()">Thông Tin</div>
     </nav>
 
+    <!-- ================= 3. BANNER & LƯỚI SẢN PHẨM ================= -->
     <div id="homeBanner">
         <img src="pic/banner.jpg" alt="Hoàng Long DLS">
     </div>
@@ -119,7 +73,7 @@
     <div class="container">
         <h2 id="result-title">Sản phẩm nổi bật</h2>
         <div class="product-grid" id="productGrid"></div>
-        
+
         <div id="seeAllContainer" class="see-all-container">
             <button class="btn-see-all" onclick="showAllShoes()">Xem tất cả giày</button>
         </div>
@@ -132,13 +86,14 @@
         <span class="cart-count" id="cartNum">0</span>
     </div>
 
+    <!-- ================= 4. CÁC MODAL KHÁCH HÀNG ================= -->
     <div class="modal" id="authModal">
         <div class="modal-content" style="width: 380px;">
             <div class="auth-tabs">
                 <div class="auth-tab active" id="tabLogin" onclick="switchAuth('login')">ĐĂNG NHẬP</div>
                 <div class="auth-tab" id="tabRegister" onclick="switchAuth('register')">ĐĂNG KÝ</div>
             </div>
-            
+
             <div id="loginForm" class="auth-form">
                 <input type="text" id="loginUser" placeholder="Tên đăng nhập hoặc Email">
                 <input type="password" id="loginPass" placeholder="Mật khẩu">
@@ -151,7 +106,7 @@
                 <input type="password" id="regPass" placeholder="Mật khẩu">
                 <button class="btn-buy" style="background: #2ecc71" onclick="registerAction()">TẠO TÀI KHOẢN</button>
             </div>
-            
+
             <button onclick="closeModal('authModal')" style="margin-top:20px; border:none; background:none; cursor:pointer; color:#888;">Quay lại</button>
         </div>
     </div>
@@ -183,35 +138,80 @@
         <div class="modal-content">
             <h3 style="color: var(--pink-main)">CHỌN SIZE GIÀY</h3>
             <p id="sizeProductName" style="font-weight: bold;"></p>
-            <div class="size-selection" id="sizeSelectionContainer">
-                </div>
+            <div class="size-selection" id="sizeSelectionContainer"></div>
             <button onclick="closeModal('sizeModal')" style="margin-top:20px; cursor:pointer; border:none; background:none; color: #888;">Đóng</button>
         </div>
     </div>
 
     <div class="modal" id="accountMgmtModal">
-        <div class="modal-content">
-            <h2 style="color: var(--pink-main); border-bottom: 2px solid #eee; padding-bottom: 10px;">THÔNG TIN CỦA BẠN</h2>
-            <div style="text-align: left; margin-top: 15px;">
-                <p><strong>Họ tên:</strong> <span id="displayAccName"></span></p>
-                <p><strong>Email:</strong> <span id="displayAccEmail"></span></p>
-                <hr>
-                <p style="font-size: 13px; color: #666;">Nhập mật khẩu cũ:</p>
-                <input type="password" id="oldPass" placeholder="Nhập mật khẩu cũ" style="width: 90%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; margin-bottom: 10px;">
-            
-                <p style="font-size: 13px; color: #666;">Đổi mật khẩu mới:</p>
-                <input type="password" id="newPass" placeholder="Nhập mật khẩu mới" style="width: 90%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+        <div class="modal-content" style="width: 480px; max-width: 95vw;">
+            <h2 style="color: var(--pink-main); border-bottom: 2px solid #eee; padding-bottom: 10px; margin-top: 0;">
+                QUẢN LÝ THÔNG TIN CÁ NHÂN
+            </h2>
+
+            <div style="text-align: left; margin-top: 12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; background:#fafafa; padding:10px 12px; border-radius:8px; border:1px solid #eee; margin-bottom:12px;">
+                    <div>
+                        <div style="font-size:12px; color:#777;">Email tài khoản:</div>
+                        <b id="displayAccEmail" style="font-size:14px; color:#333;"></b>
+                    </div>
+                    <span id="accRoleBadge" class="badge-pill badge-pink">Khách hàng</span>
+                </div>
+
+                <div class="admin-form-group">
+                    <label>Họ và tên / Tên hiển thị:</label>
+                    <input type="text" id="accEditName" placeholder="Nhập họ và tên của bạn">
+                </div>
+
+                <div class="admin-form-group">
+                    <label>Số điện thoại:</label>
+                    <input type="tel" id="accEditPhone" maxlength="10" placeholder="Ví dụ: 0869109089">
+                </div>
+
+                <div class="admin-form-group">
+                    <label>Địa chỉ giao hàng mặc định:</label>
+                    <input type="text" id="accEditAddress" placeholder="Nhập địa chỉ nhận hàng">
+                </div>
+
+                <hr style="border:none; border-top:1px dashed #ddd; margin:14px 0;">
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <b style="font-size:13px; color:#333;">Đổi mật khẩu (Bỏ trống nếu không đổi)</b>
+                    <a href="javascript:void(0)" onclick="handleForgotPassword(true)" style="font-size:12px; color:var(--pink-main); font-weight:bold; text-decoration:none;">
+                        Quên mật khẩu?
+                    </a>
+                </div>
+
+                <div class="admin-form-group">
+                    <label>Mật khẩu cũ:</label>
+                    <input type="password" id="oldPass" placeholder="Nhập mật khẩu hiện tại">
+                </div>
+
+                <div class="admin-form-row">
+                    <div class="admin-form-group">
+                        <label>Mật khẩu mới:</label>
+                        <input type="password" id="newPass" placeholder="Nhập mật khẩu mới">
+                    </div>
+                    <div class="admin-form-group">
+                        <label>Nhập lại mật khẩu mới:</label>
+                        <input type="password" id="confirmNewPass" placeholder="Xác nhận mật khẩu mới">
+                    </div>
+                </div>
             </div>
-            <button class="btn-buy" style="margin-top: 20px;" onclick="updateAccount()">LƯU THAY ĐỔI</button>
-            <button class="btn-buy" style="background:#999; margin-top:5px;" onclick="closeModal('accountMgmtModal')">ĐÓNG</button>
+
+            <button class="btn-buy" style="margin-top: 12px;" onclick="updateAccount()">LƯU THAY ĐỔI</button>
+            <button class="btn-buy" style="background:#999; margin-top:8px;" onclick="closeModal('accountMgmtModal')">ĐÓNG</button>
         </div>
     </div>
 
+    <!-- Modal Theo dõi đơn hàng (Hiển thị tiến trình đóng gói, vận chuyển, giao hàng thực tế) -->
     <div class="modal" id="orderTrackingModal">
-        <div class="modal-content" style="width: 450px;">
-            <h2 style="color: var(--pink-main); border-bottom: 2px solid #eee; padding-bottom: 10px;">LỊCH SỬ MUA HÀNG</h2>
-            <div id="orderListArea" style="max-height: 400px; overflow-y: auto; margin-top: 15px;"></div>
-            <button class="btn-buy" style="margin-top: 20px;" onclick="closeModal('orderTrackingModal')">ĐÓNG</button>
+        <div class="modal-content" style="width: 700px; max-width: 95vw;">
+            <h2 style="color: var(--pink-main); border-bottom: 2px solid #eee; padding-bottom: 10px;">
+                <i class="fas fa-truck-fast"></i> THEO DÕI ĐƠN HÀNG CỦA TÔI
+            </h2>
+            <div id="orderListArea" style="max-height: 62vh; overflow-y: auto; margin-top: 15px; padding-right: 4px;"></div>
+            <button class="btn-buy" style="margin-top: 16px;" onclick="closeModal('orderTrackingModal')">ĐÓNG</button>
         </div>
     </div>
 
@@ -236,32 +236,32 @@
             </div>
             <div id="orderSummary" style="text-align: left; background: #f9f9f9; padding: 10px; margin-top: 15px; font-size: 14px; border-radius: 5px;"></div>
             <div id="paymentOptions" style="text-align: left; margin-top: 15px; background: #fff; padding: 10px; border-radius: 5px; border: 1px solid #eee;">
-    <p style="font-weight: bold; margin-bottom: 10px; color: var(--pink-main);">Phương thức thanh toán:</p>
-    <label style="display: block; margin-bottom: 10px; cursor: pointer; font-size: 14px;">
-        <input type="radio" name="paymentMethod" value="COD" checked onclick="toggleQR(false)"> 
-        🚚 Thanh toán khi nhận hàng (COD)
-    </label>
-    <label style="display: block; cursor: pointer; font-size: 14px;">
-        <input type="radio" name="paymentMethod" value="QR" onclick="toggleQR(true)"> 
-        🏦 Chuyển khoản qua QR
-    </label>
-</div>
+                <p style="font-weight: bold; margin-bottom: 10px; color: var(--pink-main);">Phương thức thanh toán:</p>
+                <label style="display: block; margin-bottom: 10px; cursor: pointer; font-size: 14px;">
+                    <input type="radio" name="paymentMethod" value="COD" checked onclick="toggleQR(false)">
+                    🚚 Thanh toán khi nhận hàng (COD)
+                </label>
+                <label style="display: block; cursor: pointer; font-size: 14px;">
+                    <input type="radio" name="paymentMethod" value="QR" onclick="toggleQR(true)">
+                    🏦 Chuyển khoản qua QR
+                </label>
+            </div>
 
-<div id="qrArea" style="display: none; margin-top: 15px; border: 2px dashed var(--pink-main); padding: 15px; border-radius: 10px; background: #fff;">
-    <p style="font-size: 13px; color: #666; margin-bottom: 10px;">Vui lòng quét mã để thanh toán đơn hàng:</p>
-    <img id="mbQrImg" src="" alt="MB Bank QR" style="width: 100%; max-width: 220px; margin: 0 auto; display: block; border-radius: 5px;">
-    <p style="font-size: 12px; color: #ed4d8d; font-weight: bold; margin-top: 10px; text-align: center;">
-        Nội dung CK: <span id="qrNote"></span>
-    </p>
+            <div id="qrArea" style="display: none; margin-top: 15px; border: 2px dashed var(--pink-main); padding: 15px; border-radius: 10px; background: #fff;">
+                <p style="font-size: 13px; color: #666; margin-bottom: 10px;">Vui lòng quét mã để thanh toán đơn hàng:</p>
+                <img id="mbQrImg" src="" alt="MB Bank QR" style="width: 100%; max-width: 220px; margin: 0 auto; display: block; border-radius: 5px;">
+                <p style="font-size: 12px; color: #ed4d8d; font-weight: bold; margin-top: 10px; text-align: center;">
+                    Nội dung CK: <span id="qrNote"></span>
+                </p>
 
-    <div style="margin-top: 15px; padding-top: 10px; border-top: 1px solid #eee; text-align: left;">
-        <label style="cursor: pointer; font-size: 13px; color: #333; display: flex; align-items: center; gap: 8px;">
-            <input type="checkbox" id="confirmTransfer" style="width: 18px; height: 18px;">
-            <b>Tôi xác nhận đã chuyển khoản thành công</b>
-        </label>
-        <p style="font-size: 11px; color: #ff0000; margin-top: 5px;">(Hệ thống sẽ kiểm tra giao dịch trước khi xử lý đơn)</p>
-    </div>
-</div>
+                <div style="margin-top: 15px; padding-top: 10px; border-top: 1px solid #eee; text-align: left;">
+                    <label style="cursor: pointer; font-size: 13px; color: #333; display: flex; align-items: center; gap: 8px;">
+                        <input type="checkbox" id="confirmTransfer" style="width: 18px; height: 18px;">
+                        <b>Tôi xác nhận đã chuyển khoản thành công</b>
+                    </label>
+                    <p style="font-size: 11px; color: #ff0000; margin-top: 5px;">(Hệ thống sẽ kiểm tra giao dịch trước khi xử lý đơn)</p>
+                </div>
+            </div>
             <button class="btn-buy" style="background: var(--pink-main); margin-top: 20px;" onclick="sendOrder()">XÁC NHẬN ĐẶT HÀNG</button>
             <button onclick="closeModal('checkoutModal')" style="margin-top:10px; border:none; background:none; cursor:pointer;">Quay lại giỏ hàng</button>
         </div>
@@ -272,7 +272,7 @@
             <div style="font-size: 40px; color: var(--pink-main); margin-bottom: 10px;">📩</div>
             <h3 style="color: var(--pink-main); margin-top: 0;">XÁC THỰC EMAIL</h3>
             <p id="otpMessage" style="font-size: 14px; color: #666; margin-bottom: 20px;"></p>
-            <input type="text" id="otpUserInput" placeholder="Nhập mã 6 chữ số" 
+            <input type="text" id="otpUserInput" placeholder="Nhập mã 6 chữ số"
                    style="width: 90%; padding: 12px; text-align: center; font-size: 18px; letter-spacing: 5px; border: 1px solid #ddd; border-radius: 5px; outline: none;">
             <div style="margin-top: 20px; display: flex; gap: 10px;">
                 <button class="btn-buy" style="background: #ccc; flex: 1;" onclick="closeModal('otpModal')">HỦY</button>
@@ -281,121 +281,422 @@
         </div>
     </div>
 
-    <div class="modal" id="adminModal">
-    <div class="modal-content" style="width: 90%; max-width: 1000px;">
-        <h2 style="color: var(--pink-main);">HỆ THỐNG QUẢN TRỊ</h2>
-        <div class="auth-tabs">
-            <div class="auth-tab active" id="tabAdminPro" onclick="switchAdminTab('products')">SẢN PHẨM</div>
-            <div class="auth-tab" id="tabAdminOrder" onclick="switchAdminTab('orders')">ĐƠN HÀNG</div>
-            <div class="auth-tab" id="tabAdminUser" onclick="switchAdminTab('users')">KHÁCH HÀNG</div>
-        </div>
+    <!-- Modal Chi tiết sản phẩm -->
+    <div class="modal" id="productDetailModal">
+        <div class="modal-content" style="width: 650px; text-align: left; padding: 25px; border-radius: 12px;">
+            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 260px;">
+                    <img id="detailProductImg" src="" alt="" style="width: 100%; border-radius: 8px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+                </div>
 
-        <div id="adminProductArea" class="admin-section">
-            <div style="text-align: right; margin-bottom: 15px;">
-                <button class="btn-buy" style="width: auto; padding: 10px 20px; background: #2ecc71;" onclick="openAddProduct()">+ Thêm sản phẩm mới</button>
-            </div>
-            <table class="admin-table">
-                <thead>
-                    <tr>
-                        <th>Ảnh</th>
-                        <th>Tên sản phẩm</th>
-                        <th>Giá</th>
-                        <th>Thao tác</th>
-                    </tr>
-                </thead>
-                <tbody id="adminProductTableBody"></tbody>
-            </table>
-        </div>
+                <div style="flex: 1.2; min-width: 260px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <h2 id="detailProductName" style="color: var(--pink-main); margin-top: 0; font-size: 20px; line-height: 1.4;">Tên sản phẩm</h2>
+                        <p id="detailProductCategory" style="font-size: 12px; color: #777; margin: 0 0 8px;"></p>
+                        <p id="detailProductPrice" style="font-size: 24px; font-weight: bold; color: var(--pink-main); margin: 10px 0;">0đ</p>
 
-        <div id="adminOrderArea" class="admin-section" style="display:none;">
-    <div style="background: #e8f5e9; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 5px solid #27ae60; display: flex; justify-content: space-between; align-items: center;">
-        <div style="font-weight: bold; color: #2e7d32;">
-            <i class="fas fa-chart-line"></i> DOANH THU ĐÃ XÁC NHẬN:
-        </div>
-        <div id="adminTotalRevenue" style="font-size: 20px; color: #27ae60; font-weight: bold;">0đ</div>
-    </div>
+                        <div style="margin-bottom: 15px;">
+                            <span style="font-weight: bold; font-size: 14px; color: #555;">Chọn kích cỡ (Size):</span>
+                            <div id="detailSizeSelection" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;"></div>
+                        </div>
 
-    <table class="admin-table">
-        <thead>
-            <tr>
-                <th>Khách hàng</th>
-                <th>Ngày đặt</th>
-                <th>Chi tiết</th>
-                <th>Tổng tiền</th>
-                <th>Trạng thái</th>
-            </tr>
-        </thead>
-        <tbody id="adminOrderTableBody"></tbody>
-    </table>
-</div>
-
-        <div id="adminUserArea" class="admin-section" style="display:none;">
-    <table class="admin-table">
-        <thead>
-            <tr>
-                <th>Tên đăng nhập</th>
-                <th>Email</th>
-                <th>Vai trò</th> 
-            </tr>
-        </thead>
-        <tbody id="adminUserTableBody"></tbody>
-    </table>
-</div>
-
-        <button class="btn-buy" style="margin-top: 20px; background: #999;" onclick="closeModal('adminModal')">ĐÓNG QUẢN TRỊ</button>
-    </div>
-</div>
-
-<div class="modal" id="editProductModal" style="z-index: 3000;">
-    <div class="modal-content" style="width: 350px;">
-        <h3 id="editProductTitle" style="color: var(--pink-main);">SẢN PHẨM</h3>
-        <input type="hidden" id="editProductIndex">
-        <input type="text" id="editProductName" placeholder="Tên sản phẩm" style="width:90%; padding:10px; margin-bottom:10px;">
-        <input type="number" id="editProductPrice" placeholder="Giá tiền" style="width:90%; padding:10px; margin-bottom:10px;">
-        <input type="text" id="editProductImg" placeholder="Tên file ảnh (ví dụ: shoes.jpg)" style="width:90%; padding:10px; margin-bottom:10px;">
-        <button class="btn-buy" onclick="saveProduct()">LƯU SẢN PHẨM</button>
-        <button onclick="closeModal('editProductModal')" style="margin-top:10px; border:none; background:none; cursor:pointer;">Hủy</button>
-    </div>
-</div>
-
-<div class="modal" id="productDetailModal">
-    <div class="modal-content" style="width: 650px; text-align: left; padding: 25px; border-radius: 12px;">
-        <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-            
-            <div style="flex: 1; min-width: 260px;">
-                <img id="detailProductImg" src="" alt="" style="width: 100%; border-radius: 8px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
-            </div>
-            
-            <div style="flex: 1.2; min-width: 260px; display: flex; flex-direction: column; justify-content: space-between;">
-                <div>
-                    <h2 id="detailProductName" style="color: var(--pink-main); margin-top: 0; font-size: 20px; line-height: 1.4;">Tên sản phẩm</h2>
-                    <p id="detailProductPrice" style="font-size: 24px; font-weight: bold; color: var(--pink-main); margin: 10px 0;">0đ</p>
-                    
-                    <div style="margin-bottom: 15px;">
-                        <span style="font-weight: bold; font-size: 14px; color: #555;">Chọn kích cỡ (Size):</span>
-                        <div id="detailSizeSelection" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;"></div>
-                    </div>
-
-                    <div style="margin-bottom: 20px; display: flex; align-items: center; gap: 15px;">
-                        <span style="font-weight: bold; font-size: 14px; color: #555;">Số lượng:</span>
-                        <div style="display: flex; align-items: center; border: 1px solid #ddd; border-radius: 5px; width: fit-content; overflow: hidden; background: #fff;">
-                            <button onclick="changeDetailQty(-1)" style="padding: 6px 14px; border: none; background: #f1f1f1; cursor: pointer; font-weight: bold; font-size: 16px;">-</button>
-                            <span id="detailQty" style="padding: 0 15px; font-weight: bold; color: #333; font-size: 14px;">1</span>
-                            <button onclick="changeDetailQty(1)" style="padding: 6px 14px; border: none; background: #f1f1f1; cursor: pointer; font-weight: bold; font-size: 16px;">+</button>
+                        <div style="margin-bottom: 20px; display: flex; align-items: center; gap: 15px;">
+                            <span style="font-weight: bold; font-size: 14px; color: #555;">Số lượng:</span>
+                            <div style="display: flex; align-items: center; border: 1px solid #ddd; border-radius: 5px; width: fit-content; overflow: hidden; background: #fff;">
+                                <button onclick="changeDetailQty(-1)" style="padding: 6px 14px; border: none; background: #f1f1f1; cursor: pointer; font-weight: bold; font-size: 16px;">-</button>
+                                <span id="detailQty" style="padding: 0 15px; font-weight: bold; color: #333; font-size: 14px;">1</span>
+                                <button onclick="changeDetailQty(1)" style="padding: 6px 14px; border: none; background: #f1f1f1; cursor: pointer; font-weight: bold; font-size: 16px;">+</button>
+                            </div>
                         </div>
                     </div>
-                </div>
-                
-                <div style="display: flex; gap: 10px;">
-                    <button class="btn-buy" onclick="buyNowAction()" style="flex: 2; padding: 12px; font-size: 14px; background: var(--pink-main); font-weight: bold; color: white; border: none; border-radius: 5px; cursor: pointer;">MUA NGAY</button>
-                    <button class="btn-buy" style="flex: 1; padding: 12px; font-size: 14px; background: #999; font-weight: bold; color: white; border: none; border-radius: 5px; cursor: pointer;" onclick="closeModal('productDetailModal')">ĐÓNG</button>
+
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn-buy" onclick="buyNowAction()" style="flex: 2; padding: 12px; font-size: 14px;">MUA NGAY</button>
+                        <button class="btn-buy" style="flex: 1; padding: 12px; font-size: 14px; background: #999;" onclick="closeModal('productDetailModal')">ĐÓNG</button>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
+    <!-- ================= 5. HỆ THỐNG QUẢN TRỊ ADMIN ================= -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content admin-modal-content" style="width: 95%; max-width: 1120px;">
+            <div class="admin-modal-header no-print">
+                <h2 style="color: var(--pink-main); margin: 0;">HỆ THỐNG QUẢN TRỊ</h2>
+                <button class="btn-close-admin" onclick="closeModal('adminModal')" title="Đóng trang quản trị">
+                    <i class="fas fa-xmark"></i> Đóng
+                </button>
+            </div>
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="tabAdminPro" onclick="switchAdminTab('products')">SẢN PHẨM</div>
+                <div class="auth-tab" id="tabAdminWarehouse" onclick="switchAdminTab('warehouse')">KHO HÀNG</div>
+                <div class="auth-tab" id="tabAdminOrder" onclick="switchAdminTab('orders')">ĐƠN HÀNG</div>
+                <div class="auth-tab" id="tabAdminRevenue" onclick="switchAdminTab('revenue')">DOANH THU & BÁO CÁO</div>
+                <div class="auth-tab" id="tabAdminUser" onclick="switchAdminTab('users')">KHÁCH HÀNG</div>
+            </div>
 
-    <script src="script.js"></script>
+            <!-- TAB 1: SẢN PHẨM -->
+            <div id="adminProductArea" class="admin-section">
+                <div class="admin-toolbar">
+                    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                        <input type="text" id="adminProductSearch" placeholder="Tìm tên giày hoặc dòng..." onkeyup="renderAdminProducts()">
+                        <select id="adminProductBrandFilter" onchange="renderAdminProducts()">
+                            <option value="ALL">Tất cả thương hiệu</option>
+                        </select>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button class="btn-buy" style="width: auto; padding: 10px 16px; background: var(--pink-main);" onclick="openCategoryManager()">
+                            <i class="fas fa-tags"></i> Quản lý Hãng &amp; Mục giày
+                        </button>
+                        <button class="btn-buy" style="width: auto; padding: 10px 20px; background: #2ecc71;" onclick="openAddProduct()">+ Thêm sản phẩm mới</button>
+                    </div>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Ảnh</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Mục giày</th>
+                                <th>Giá</th>
+                                <th>Tồn kho</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminProductTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 2: KHO HÀNG -->
+            <div id="adminWarehouseArea" class="admin-section" style="display:none;">
+                <div id="warehouseKpiGrid" class="kpi-grid"></div>
+                <div class="admin-toolbar">
+                    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                        <input type="text" id="warehouseSearch" placeholder="Tìm mẫu giày trong kho..." onkeyup="renderAdminWarehouse()">
+                        <select id="warehouseBrandFilter" onchange="renderAdminWarehouse()">
+                            <option value="ALL">Tất cả thương hiệu</option>
+                        </select>
+                        <select id="warehouseStatusFilter" onchange="renderAdminWarehouse()">
+                            <option value="ALL">Tất cả tình trạng kho</option>
+                            <option value="ok">Đủ hàng</option>
+                            <option value="low">Sắp hết hàng</option>
+                            <option value="empty">Có size hết hàng</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Mẫu giày</th>
+                                <th>Số lượng theo từng Size (38 – 44)</th>
+                                <th>Tổng tồn</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminWarehouseTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 3: ĐƠN HÀNG -->
+            <div id="adminOrderArea" class="admin-section" style="display:none;">
+                <div style="background: #e8f5e9; padding: 15px; border-radius: 8px; margin-bottom: 15px; border-left: 5px solid #27ae60; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="font-weight: bold; color: #2e7d32;">
+                        <i class="fas fa-chart-line"></i> DOANH THU ĐÃ XÁC NHẬN:
+                    </div>
+                    <div id="adminTotalRevenue" style="font-size: 20px; color: #27ae60; font-weight: bold;">0đ</div>
+                </div>
+
+                <div class="admin-toolbar" style="flex-direction: column; align-items: stretch;">
+                    <div class="filter-pills" id="adminOrderFilterPills" style="margin-bottom:0;">
+                        <button class="filter-pill active" onclick="setAdminOrderFilter('ALL', this)">Tất cả</button>
+                        <button class="filter-pill" onclick="setAdminOrderFilter('TODAY', this)">Hôm nay</button>
+                        <button class="filter-pill" onclick="setAdminOrderFilter('Đang chờ xác nhận', this)">Chờ xác nhận</button>
+                        <button class="filter-pill" onclick="setAdminOrderFilter('Đã xác nhận', this)">Đã xác nhận</button>
+                        <button class="filter-pill" onclick="setAdminOrderFilter('Đang đóng gói hàng', this)">Đang đóng gói</button>
+                        <button class="filter-pill" onclick="setAdminOrderFilter('Đang vận chuyển', this)">Đang vận chuyển</button>
+                        <button class="filter-pill" onclick="setAdminOrderFilter('Đang giao hàng', this)">Đang giao</button>
+                        <button class="filter-pill" onclick="setAdminOrderFilter('Giao hàng thành công', this)">Hoàn tất</button>
+                        <button class="filter-pill" onclick="setAdminOrderFilter('Đã hủy', this)">Đã hủy</button>
+                    </div>
+                    <input type="text" id="adminOrderSearch" placeholder="Tìm theo mã đơn, mã vận đơn, email, tên khách, SĐT..." onkeyup="renderAdminOrders()">
+                </div>
+
+                <div style="overflow-x:auto;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Khách hàng & Mã đơn</th>
+                                <th>Ngày đặt</th>
+                                <th>Chi tiết</th>
+                                <th>Tổng tiền</th>
+                                <th>Trạng thái & Xử lý</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminOrderTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 4: DOANH THU & BÁO CÁO -->
+            <div id="adminRevenueArea" class="admin-section" style="display:none;">
+                <div class="admin-toolbar no-print">
+                    <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+                        <label style="font-size:13px; font-weight:bold;">
+                            Xem theo tháng:
+                            <input type="month" id="revenueMonthPicker" onchange="onRevenueFilterChange()">
+                        </label>
+                        <label style="font-size:13px; font-weight:bold;">
+                            Xem đơn trong ngày:
+                            <input type="date" id="revenueDatePicker" onchange="onRevenueFilterChange()">
+                        </label>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn-confirm" onclick="exportRevenueReportCSV()">
+                            <i class="fas fa-file-excel"></i> Xuất báo cáo CSV
+                        </button>
+                        <button class="btn-edit" onclick="printRevenueReport()">
+                            <i class="fas fa-print"></i> In báo cáo
+                        </button>
+                    </div>
+                </div>
+
+                <div id="revenueKpiGrid" class="kpi-grid"></div>
+
+                <div class="revenue-panel">
+                    <h3 id="dailyOrdersHeading">Đơn hàng trong ngày</h3>
+                    <div style="overflow-x:auto;">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Đơn hàng & Khách</th>
+                                    <th>Thời gian</th>
+                                    <th>Chi tiết</th>
+                                    <th>Tổng tiền</th>
+                                    <th>Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dailyOrdersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="revenue-panel">
+                    <h3>Biểu đồ & Bảng doanh thu theo tháng</h3>
+                    <div id="monthlyRevenueChart" class="monthly-chart"></div>
+                    <div style="overflow-x:auto; margin-top:12px;">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Tháng</th>
+                                    <th>Tổng số đơn</th>
+                                    <th>Đơn đã xác nhận / giao</th>
+                                    <th>Đơn đã hủy</th>
+                                    <th>Doanh thu tháng</th>
+                                </tr>
+                            </thead>
+                            <tbody id="monthlyRevenueTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:15px;">
+                    <div class="revenue-panel">
+                        <h3>Top mẫu giày bán chạy trong tháng</h3>
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Mẫu giày</th>
+                                    <th>Số lượng</th>
+                                    <th>Doanh thu</th>
+                                </tr>
+                            </thead>
+                            <tbody id="topSellingProductsBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="revenue-panel">
+                        <h3>Cảnh báo tồn kho thấp / hết size</h3>
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Mẫu giày</th>
+                                    <th>Size cần nhập</th>
+                                    <th>Mức cảnh báo</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportLowStockBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: KHÁCH HÀNG -->
+            <div id="adminUserArea" class="admin-section" style="display:none;">
+                <div style="overflow-x:auto;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Tên đăng nhập</th>
+                                <th>Email</th>
+                                <th>SĐT & Địa chỉ</th>
+                                <th>Vai trò</th>
+                                <th>Số đơn hàng</th>
+                                <th>Tổng chi tiêu</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminUserTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Thêm / Sửa Sản phẩm (Có Mục giày & Số lượng theo Size 38–44) -->
+    <div class="modal" id="editProductModal" style="z-index: 3000;">
+        <div class="modal-content" style="width: 520px; max-width: 95vw;">
+            <h3 id="editProductTitle" style="color: var(--pink-main); margin-top:0;">SẢN PHẨM</h3>
+            <input type="hidden" id="editProductIndex">
+
+            <div class="admin-form-group">
+                <label>Tên mẫu giày:</label>
+                <input type="text" id="editProductName" placeholder="Ví dụ: Nike Mercurial Vapor 16 Elite Hồng">
+            </div>
+
+            <div class="admin-form-row">
+                <div class="admin-form-group">
+                    <label>Giá tiền (VNĐ):</label>
+                    <input type="number" id="editProductPrice" min="1000" placeholder="Ví dụ: 790000">
+                </div>
+                <div class="admin-form-group">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                        <label style="margin:0;">Hãng / Nhóm giày:</label>
+                        <button type="button" onclick="toggleNewBrandInput()" style="border:none; background:none; color:var(--pink-main); font-size:11px; font-weight:bold; cursor:pointer; padding:0;">+ Hãng mới</button>
+                    </div>
+                    <select id="editProductBrand" onchange="onAdminBrandChange()"></select>
+                    <div id="newBrandInlineBox" style="display:none; gap:6px; margin-top:6px;">
+                        <input type="text" id="newBrandNameInput" placeholder="VD: Lining, Puma..." style="flex:1;">
+                        <button type="button" class="btn-confirm" style="white-space:nowrap;" onclick="confirmInlineNewBrand()">Thêm</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-form-row">
+                <div class="admin-form-group">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                        <label style="margin:0;">Mục giày (Dòng giày):</label>
+                        <button type="button" onclick="toggleNewCategoryInput()" style="border:none; background:none; color:var(--pink-main); font-size:11px; font-weight:bold; cursor:pointer; padding:0;">+ Mẫu mới</button>
+                    </div>
+                    <select id="editProductCategory" onchange="onAdminCategorySelectChange()"></select>
+                    <div id="newCatInlineBox" style="display:none; gap:6px; margin-top:6px;">
+                        <input type="text" id="newCatNameInput" placeholder="VD: Vapor 17 Elite..." style="flex:1;">
+                        <button type="button" class="btn-confirm" style="white-space:nowrap;" onclick="confirmInlineNewCategory()">Thêm</button>
+                    </div>
+                </div>
+                <div class="admin-form-group">
+                    <label>Chọn nhanh ảnh có sẵn (pic/):</label>
+                    <select id="editProductPicPreset" onchange="onPicPresetSelect()"></select>
+                </div>
+            </div>
+
+            <div class="admin-form-group">
+                <label>Đường dẫn ảnh / URL hoặc tải ảnh từ máy:</label>
+                <input type="text" id="editProductImg" placeholder="Ví dụ: pic/vp16dior.jpg hoặc https://..." oninput="updateProductImgPreview()">
+                <div class="img-preview-box">
+                    <img id="editProductImgPreview" src="" alt="Preview" style="display:none;">
+                    <div style="flex:1;">
+                        <input type="file" id="editProductFile" accept="image/*" onchange="onProductImageFileSelect(event)" style="border:none; padding:2px 0; font-size:12px;">
+                        <div style="font-size:11px; color:#888;">Chọn file ảnh từ máy tính hoặc nhập tên file trong <code>pic/</code>.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-form-group">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:6px;">
+                    <label style="margin:0;">Số lượng giày từng size (Tổng: <b id="editProductTotalStock" style="color:var(--pink-main);">0 đôi</b>):</label>
+                    <div style="display:flex; align-items:center; gap:4px;">
+                        <input type="number" id="quickAllSizeQty" min="0" value="10" style="width:55px; padding:4px; text-align:center;">
+                        <button type="button" class="btn-edit" style="margin:0;" onclick="applyQuickStockAllSizes()">Đặt tất cả size</button>
+                    </div>
+                </div>
+                <div id="editProductSizeInputs" class="admin-size-grid"></div>
+            </div>
+
+            <button class="btn-buy" onclick="saveProduct()">LƯU SẢN PHẨM</button>
+            <button onclick="closeModal('editProductModal')" style="margin-top:10px; border:none; background:none; cursor:pointer; color:#666;">Hủy</button>
+        </div>
+    </div>
+
+    <!-- Modal Nhập / Cập nhật Kho hàng nhanh từng size -->
+    <div class="modal" id="warehouseStockModal" style="z-index: 3100;">
+        <div class="modal-content" style="width: 480px; max-width: 95vw;">
+            <h3 style="color: var(--pink-main); margin-top:0;">QUẢN LÝ KHO THEO SIZE</h3>
+            <input type="hidden" id="warehouseProductIndex">
+            <p id="warehouseProductTitle" style="font-weight:bold; margin-bottom:4px;"></p>
+            <p id="warehouseProductCat" style="font-size:12px; color:#777; margin-top:0;"></p>
+
+            <div class="admin-form-group">
+                <label>Chế độ cập nhật kho:</label>
+                <select id="warehouseEditMode" onchange="onWarehouseModeChange()">
+                    <option value="set">Đặt lại số lượng tồn kho chính xác từng size</option>
+                    <option value="add">Nhập thêm hàng mới (+ cộng dồn vào tồn hiện tại)</option>
+                </select>
+            </div>
+
+            <div id="warehouseSizeGrid" class="admin-size-grid" style="margin-bottom:12px;"></div>
+            <p style="font-size:13px;">Tổng tồn kho sau lưu: <b id="warehousePreviewTotal" style="color:#27ae60;">0 đôi</b></p>
+
+            <button class="btn-buy" style="background:#27ae60;" onclick="saveWarehouseStock()">LƯU KHO HÀNG</button>
+            <button onclick="closeModal('warehouseStockModal')" style="margin-top:10px; border:none; background:none; cursor:pointer; color:#666;">Hủy</button>
+        </div>
+    </div>
+
+    <!-- Modal Quản lý Hãng & Mục giày hiển thị lên thanh Menu -->
+    <div class="modal" id="categoryMgmtModal" style="z-index: 3200;">
+        <div class="modal-content" style="width: 620px; max-width: 95vw;">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #eee; padding-bottom:10px; margin-bottom:14px;">
+                <h3 style="color: var(--pink-main); margin:0;"><i class="fas fa-tags"></i> QUẢN LÝ HÃNG &amp; MỤC GIÀY TRÊN MENU</h3>
+                <button type="button" class="btn-close-admin" onclick="closeModal('categoryMgmtModal')"><i class="fas fa-xmark"></i> Đóng</button>
+            </div>
+
+            <div class="admin-form-row" style="margin-bottom:14px; text-align:left;">
+                <div class="admin-form-group" style="margin-bottom:0; background:#fafafa; padding:10px; border-radius:8px; border:1px solid #eee;">
+                    <label>Thêm Hãng giày mới (Hiện thành 1 cột trên menu):</label>
+                    <div style="display:flex; gap:6px; margin-top:4px;">
+                        <input type="text" id="catMgrNewBrandInput" placeholder="VD: Lining, Puma, Joma...">
+                        <button type="button" class="btn-confirm" style="white-space:nowrap;" onclick="addBrandFromManager()">+ Thêm hãng</button>
+                    </div>
+                </div>
+                <div class="admin-form-group" style="margin-bottom:0; background:#fafafa; padding:10px; border-radius:8px; border:1px solid #eee;">
+                    <label>Thêm Dòng/Mẫu giày vào Hãng:</label>
+                    <div style="display:flex; gap:6px; margin-top:4px;">
+                        <select id="catMgrTargetBrand" style="max-width:130px;"></select>
+                        <input type="text" id="catMgrNewModelInput" placeholder="VD: Vapor 17 Elite...">
+                        <button type="button" class="btn-edit" style="margin:0; white-space:nowrap;" onclick="addModelFromManager()">+ Thêm mẫu</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="catMgrListArea" style="max-height: 46vh; overflow-y: auto; padding-right: 4px;"></div>
+        </div>
+    </div>
+
+    <!-- ================= 6. CÁC MODULE JAVASCRIPT ================= -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/cart-checkout.js"></script>
+    <script src="js/order-tracking.js"></script>
+    <script src="js/admin-core.js"></script>
+    <script src="js/admin-products.js"></script>
+    <script src="js/admin-warehouse.js"></script>
+    <script src="js/admin-orders.js"></script>
+    <script src="js/admin-revenue.js"></script>
+    <script src="js/admin-users.js"></script>
 </body>
 </html>
