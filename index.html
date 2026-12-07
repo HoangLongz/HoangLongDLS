@@ -57,7 +57,7 @@
     <!-- ================= 2. THANH ĐIỀU HƯỚNG & MEGA MENU ================= -->
     <nav>
         <div class="nav-item" onclick="goHome()">Trang Chủ</div>
-        <div class="nav-item" onclick="showAllShoes()">
+        <div class="nav-item" id="navShoesItem" onclick="handleShoesNavClick(event)">
             Giày Bóng Đá <i class="fas fa-chevron-down" style="font-size: 10px; margin-left: 5px;"></i>
             <div class="mega-menu" id="megaMenuContainer" onclick="event.stopPropagation()"></div>
         </div>

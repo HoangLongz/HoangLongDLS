@@ -411,3 +411,46 @@
         display: none !important;
     }
 }
+
+@media (max-width: 600px) {
+    .admin-modal-header {
+        padding: 14px 0 10px;
+    }
+
+    .admin-modal-header h2 {
+        font-size: 16px;
+    }
+
+    .auth-tab {
+        padding: 8px 10px;
+        font-size: 11.5px;
+    }
+
+    .admin-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-size-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .kpi-value {
+        font-size: 16px;
+    }
+
+    .admin-toolbar input,
+    .admin-toolbar select {
+        width: 100%;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+}

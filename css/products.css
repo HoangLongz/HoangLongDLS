@@ -35,20 +35,20 @@
 }
 
 .container {
-    padding: 30px 5%;
+    padding: 26px 4%;
     min-height: 600px;
 }
 
 .product-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 25px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
 }
 
 .product-card {
     background: white;
     border-radius: 10px;
-    padding: 15px;
+    padding: 12px;
     text-align: center;
     border: 1px solid #eee;
     transition: 0.3s;
@@ -66,16 +66,16 @@
 .product-card img {
     width: 100%;
     border-radius: 5px;
-    height: 180px;
+    height: 155px;
     object-fit: cover;
 }
 
 .product-card h4 {
-    font-size: 15px;
+    font-size: 14px;
     color: #333;
-    margin: 12px 0;
-    height: 42px;
-    line-height: 21px;
+    margin: 10px 0 4px;
+    height: 40px;
+    line-height: 20px;
     overflow: hidden;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -85,8 +85,85 @@
 .product-card .price {
     color: var(--pink-main);
     font-weight: bold;
-    font-size: 18px;
-    margin: auto 0 12px 0;
+    font-size: 16px;
+    margin: auto 0 10px 0;
+}
+
+.product-card .btn-buy {
+    padding: 10px 8px;
+    font-size: 13px;
+}
+
+@media (max-width: 1200px) {
+    .product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+    }
+}
+
+@media (max-width: 900px) {
+    .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+
+@media (max-width: 600px) {
+    #homeBanner {
+        height: 175px;
+    }
+
+    .container {
+        padding: 16px 3%;
+        min-height: 400px;
+    }
+
+    #result-title {
+        font-size: 18px;
+        margin-top: 4px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .product-card {
+        padding: 10px;
+        border-radius: 8px;
+    }
+
+    .product-card img {
+        height: 135px;
+    }
+
+    .product-card h4 {
+        font-size: 13px;
+        height: 36px;
+        line-height: 18px;
+        margin: 8px 0 4px;
+    }
+
+    .product-card .price {
+        font-size: 15px;
+        margin: auto 0 8px 0;
+    }
+
+    .product-card .btn-buy {
+        padding: 9px 6px;
+        font-size: 12px;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 24px;
+    }
+
+    .page-btn {
+        padding: 7px 12px;
+        font-size: 13px;
+    }
 }
 
 .product-card-category {

@@ -68,7 +68,7 @@ function getOrderedBrands() {
 let cart = [];
 let tempItem = null;
 let currentPage = 1;
-const itemsPerPage = 25;
+const itemsPerPage = 30; // 5 hàng x 6 sản phẩm trên máy tính
 let filteredProducts = [];
 let isHomePage = true;
 let activeMenuFilter = null;

@@ -10,8 +10,15 @@ function renderMegaMenu() {
     const container = document.getElementById('megaMenuContainer');
     if (!container) return;
 
+    const mobileHeader = `
+        <div class="mega-mobile-header" onclick="showAllShoes(); closeMobileMegaMenu();">
+            <span>Xem tất cả Giày Bóng Đá</span>
+            <i class="fas fa-arrow-right"></i>
+        </div>
+    `;
+
     const brands = getOrderedBrands();
-    container.innerHTML = brands.map(brand => {
+    container.innerHTML = mobileHeader + brands.map(brand => {
         const items = shoeCategories[brand] || [];
         const safeBrand = escapeJsString(brand);
         const listHtml = items.map(item => {
@@ -28,9 +35,34 @@ function renderMegaMenu() {
     }).join('');
 }
 
+function closeMobileMegaMenu() {
+    const menu = document.getElementById('megaMenuContainer');
+    if (menu) menu.classList.remove('mobile-open');
+}
+
+function handleShoesNavClick(event) {
+    if (window.innerWidth <= 768) {
+        if (event) event.stopPropagation();
+        const menu = document.getElementById('megaMenuContainer');
+        if (menu) {
+            menu.classList.toggle('mobile-open');
+        }
+        return;
+    }
+    showAllShoes();
+}
+
+document.addEventListener('click', function (e) {
+    const navShoes = document.getElementById('navShoesItem');
+    if (navShoes && !navShoes.contains(e.target)) {
+        closeMobileMegaMenu();
+    }
+});
+
 function goHome() {
     isHomePage = true;
     activeMenuFilter = null;
+    closeMobileMegaMenu();
     renderMegaMenu();
     showBanner();
     document.getElementById('searchInput').value = '';
@@ -43,6 +75,7 @@ function goHome() {
 function showAllShoes() {
     isHomePage = false;
     activeMenuFilter = null;
+    closeMobileMegaMenu();
     hideBanner();
     document.getElementById('searchInput').value = '';
     filteredProducts = [...allProducts];
@@ -102,6 +135,7 @@ function filterProducts() {
 function filterByMenu(keyword) {
     isHomePage = false;
     activeMenuFilter = keyword;
+    closeMobileMegaMenu();
     hideBanner();
     document.getElementById('searchInput').value = keyword;
     filteredProducts = allProducts.filter(p => matchesKeywordOrCategory(p, keyword));
@@ -176,10 +210,12 @@ function changePage(page) {
 }
 
 function showSizeGuide() {
+    closeMobileMegaMenu();
     document.getElementById('sizeGuideModal').style.display = 'flex';
 }
 
 function showInfo() {
+    closeMobileMegaMenu();
     document.getElementById('infoModal').style.display = 'flex';
 }
 
